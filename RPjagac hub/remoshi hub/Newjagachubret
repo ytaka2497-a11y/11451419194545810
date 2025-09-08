@@ -27,7 +27,7 @@ end)
 
 -- VehicleFly
 local flying = false
-local speed = 0.6
+local speed = 35
 local flyToggle = Main:CreateToggle({
     Name = "フライ",
     CurrentValue = false,
