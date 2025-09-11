@@ -1,0 +1,44 @@
+-- ▼ スクロールできるフレーム
+local BrainrotScroll = Instance.new("ScrollingFrame")
+BrainrotScroll.Size = UDim2.new(1, 0, 1, 0)
+BrainrotScroll.CanvasSize = UDim2.new(0, 0, 0, 0)
+BrainrotScroll.AutomaticCanvasSize = Enum.AutomaticSize.Y -- 縦方向に自動で広がる
+BrainrotScroll.ScrollBarThickness = 8
+BrainrotScroll.BackgroundTransparency = 1
+BrainrotScroll.Parent = BrainrotTab
+
+-- UIListLayoutで縦に並べる
+local layout = Instance.new("UIListLayout")
+layout.Parent = BrainrotScroll
+layout.Padding = UDim.new(0, 5)
+layout.SortOrder = Enum.SortOrder.LayoutOrder
+
+-- ▼ ボタンを作る関数
+local function CreateScriptButton(parent, text, url)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(1, -20, 0, 40)
+    Btn.Text = text
+    Btn.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Btn.Parent = parent
+
+    Btn.MouseButton1Click:Connect(function()
+        loadstring(game:HttpGet(url))()
+    end)
+end
+
+-- ▼ ボタン追加
+local scripts = {
+    {"コントロール", "https://raw.githubusercontent.com/onliengamerop/Steal-a-brainrot/refs/heads/main/Protected_3771863424757750.lua.txt"},
+    {"fpsキラー", "https://pastefy.app/EsfoadXC/raw"},
+    {"ugly", "https://api.luarmor.net/files/v3/loaders/53325754de16c11fbf8bf78101c1c881.lua"},
+    {"れもんhub", "https://pastefy.app/MJw2J4T6/raw"},
+    {"kurd", "https://rawscripts.net/raw/Universal-Script-Kurd-Hub-27356"},
+    {"スポナー", "https://gitlab.com/traxscriptss/traxscriptss/-/raw/main/visual2.lua"},
+    {"Mirandahub", "https://pastefy.app/JJVhs3rK/raw"},
+    {"Eps1llon Hub", "https://api.luarmor.net/files/v3/loaders/f927290098f4333a9d217cbecbe6e988.lua"},
+}
+
+for _, data in ipairs(scripts) do
+    CreateScriptButton(BrainrotScroll, data[1], data[2])
+end
