@@ -1,0 +1,112 @@
+
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Parent = game.CoreGui
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Size = UDim2.new(0, 400, 0, 300)
+MainFrame.Position = UDim2.new(0.5, -200, 0.5, -150)
+MainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+MainFrame.Active = true
+MainFrame.Draggable = true
+MainFrame.Parent = ScreenGui
+
+-- タブ保存用
+local Tabs = {}
+local TabButtons = {}
+
+-- タブボタン用Frame
+local TabFrame = Instance.new("Frame")
+TabFrame.Size = UDim2.new(0, 120, 1, 0)
+TabFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+TabFrame.Parent = MainFrame
+
+-- コンテンツ表示用Frame
+local ContentFrame = Instance.new("Frame")
+ContentFrame.Size = UDim2.new(1, -120, 1, 0)
+ContentFrame.Position = UDim2.new(0, 120, 0, 0)
+ContentFrame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+ContentFrame.Parent = MainFrame
+
+-- タブ作成関数
+local TabY = 0
+local function CreateTab(name)
+    local TabBtn = Instance.new("TextButton")
+    TabBtn.Size = UDim2.new(1, 0, 0, 40)
+    TabBtn.Position = UDim2.new(0, 0, 0, TabY)
+    TabBtn.Text = name
+    TabBtn.BackgroundColor3 = Color3.fromRGB(60, 60, 60)
+    TabBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    TabBtn.Parent = TabFrame
+
+    TabY = TabY + 40 -- 次のタブボタンを下に配置
+
+    local TabContent = Instance.new("Frame")
+    TabContent.Size = UDim2.new(1, 0, 1, 0)
+    TabContent.Visible = false
+    TabContent.Parent = ContentFrame
+
+    TabBtn.MouseButton1Click:Connect(function()
+        for _, frame in pairs(ContentFrame:GetChildren()) do
+            frame.Visible = false
+        end
+        TabContent.Visible = true
+    end)
+
+    Tabs[name] = TabContent
+    TabButtons[name] = TabBtn
+    return TabContent
+end
+
+-- ▼ ブレインロットタブ
+local BrainrotTab = CreateTab("ブレインロット")
+
+local function CreateScriptButton(parent, text, url)
+    local Btn = Instance.new("TextButton")
+    Btn.Size = UDim2.new(0, 200, 0, 40)
+    Btn.Position = UDim2.new(0, 10, 0, (#parent:GetChildren()-1) * 45) -- ボタンを縦に並べる
+    Btn.Text = text
+    Btn.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+    Btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Btn.Parent = parent
+
+    Btn.MouseButton1Click:Connect(function()
+        loadstring(game:HttpGet(url))()
+    end)
+end
+
+-- 今までのスクリプト追加
+CreateScriptButton(BrainrotTab, "コントロール", "https://raw.githubusercontent.com/onliengamerop/Steal-a-brainrot/refs/heads/main/Protected_3771863424757750.lua.txt")
+CreateScriptButton(BrainrotTab, "fpsキラー", "https://pastefy.app/EsfoadXC/raw")
+CreateScriptButton(BrainrotTab, "ugly", "https://api.luarmor.net/files/v3/loaders/53325754de16c11fbf8bf78101c1c881.lua")
+CreateScriptButton(BrainrotTab, "れもんhub", "https://pastefy.app/MJw2J4T6/raw")
+CreateScriptButton(BrainrotTab, "kurd", "https://rawscripts.net/raw/Universal-Script-Kurd-Hub-27356")
+CreateScriptButton(BrainrotTab, "スポナー", "https://gitlab.com/traxscriptss/traxscriptss/-/raw/main/visual2.lua")
+CreateScriptButton(BrainrotTab, "Mirandahub", "https://pastefy.app/JJVhs3rK/raw")
+CreateScriptButton(BrainrotTab, "Eps1llon Hub", "https://api.luarmor.net/files/v3/loaders/f927290098f4333a9d217cbecbe6e988.lua")
+
+-- ▼ Discordタブ
+local DiscordTab = CreateTab("Discord")
+
+local CopyBtn = Instance.new("TextButton")
+CopyBtn.Size = UDim2.new(0, 200, 0, 40)
+CopyBtn.Position = UDim2.new(0, 10, 0, 10)
+CopyBtn.Text = "招待リンクをコピー"
+CopyBtn.BackgroundColor3 = Color3.fromRGB(80, 80, 80)
+CopyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CopyBtn.Parent = DiscordTab
+
+CopyBtn.MouseButton1Click:Connect(function()
+    if setclipboard then
+        setclipboard("https://discord.gg/Yzqq5ZjSxF")
+    elseif toclipboard then
+        toclipboard("https://discord.gg/Yzqq5ZjSxF")
+    else
+        warn("クリップボードコピー未対応の環境です")
+    end
+end)
+
+-- デフォルトでブレインロットを表示
+for _, frame in pairs(ContentFrame:GetChildren()) do
+    frame.Visible = false
+end
+BrainrotTab.Visible = true
